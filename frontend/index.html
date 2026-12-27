@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>CCXT Pro · WebSocket Market Data Test</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><div class="eyebrow">PUBLIC EXCHANGE DATA · LIVE TEST</div><h1>CCXT Pro <span>Market Stream</span></h1><p class="subtitle">A standalone WebSocket test client. No exchange API keys required.</p></div>
+      <div id="connectionBadge" class="badge offline"><i></i><span>Disconnected</span></div>
+    </header>
+
+    <section class="panel controls">
+      <div class="section-heading"><div><h2>Connection</h2><p>Connect this frontend to your separately deployed Render backend.</p></div></div>
+      <div class="form-grid">
+        <label class="wide">Backend URL<input id="backendUrl" type="url" placeholder="https://your-backend.onrender.com" autocomplete="url"></label>
+        <label>Exchange<select id="exchange"><option value="binance">Binance</option><option value="bybit">Bybit</option><option value="bitget">Bitget</option><option value="mexc">MEXC</option><option value="kucoin">KuCoin</option></select></label>
+        <label>Market symbol<input id="symbol" value="BTC/USDT" spellcheck="false"></label>
+        <label>Timeframe<select id="timeframe"><option>1m</option><option>3m</option><option>5m</option><option>15m</option><option>30m</option><option>1h</option><option>4h</option><option>1d</option></select></label>
+      </div>
+      <div class="actions"><button id="connectBtn" class="primary">Connect & subscribe</button><button id="disconnectBtn" class="secondary" disabled>Disconnect</button><span id="statusText" class="status-text">Enter your backend URL to begin.</span></div>
+      <div id="capabilities" class="capabilities"></div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric"><span>Last price</span><strong id="lastPrice">—</strong><small id="priceChange">Waiting for ticker</small></article>
+      <article class="metric"><span>24h change</span><strong id="change24h">—</strong><small>Percentage</small></article>
+      <article class="metric"><span>24h base volume</span><strong id="baseVolume">—</strong><small>Exchange ticker field</small></article>
+      <article class="metric"><span>Last update</span><strong id="lastUpdate">—</strong><small id="exchangeLabel">No exchange connected</small></article>
+    </section>
+
+    <section class="data-grid">
+      <article class="panel"><div class="panel-title"><div><h2>Live ticker</h2><p>Normalized CCXT ticker fields</p></div><span class="stream-state" id="tickerState">Waiting</span></div><pre id="tickerData" class="data-box">Waiting for ticker data…</pre></article>
+      <article class="panel"><div class="panel-title"><div><h2>Order book</h2><p>Top bids and asks</p></div><span class="stream-state" id="orderbookState">Waiting</span></div><div class="book-head"><span>Bid price</span><span>Bid amount</span><span>Ask price</span><span>Ask amount</span></div><div id="orderbookData" class="book-rows"><div class="empty">Waiting for order book…</div></div></article>
+      <article class="panel full"><div class="panel-title"><div><h2>OHLCV candles</h2><p>Latest candles returned by watchOHLCV</p></div><span class="stream-state" id="candlesState">Waiting</span></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Base volume</th></tr></thead><tbody id="candlesData"><tr><td colspan="6" class="empty">Waiting for candle data…</td></tr></tbody></table></div><p class="footnote">CCXT unified OHLCV rows are [timestamp, open, high, low, close, baseVolume]. Quote volume is not assumed or fabricated.</p></article>
+      <article class="panel"><div class="panel-title"><div><h2>Recent trades</h2><p>Most recent trades from the stream</p></div><span class="stream-state" id="tradesState">Waiting</span></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Side</th><th>Price</th><th>Amount</th></tr></thead><tbody id="tradesData"><tr><td colspan="4" class="empty">Waiting for trades…</td></tr></tbody></table></div></article>
+      <article class="panel"><div class="panel-title"><div><h2>Event log</h2><p>Connection and stream diagnostics</p></div><button id="clearLog" class="text-button">Clear</button></div><div id="eventLog" class="event-log"><div class="log-entry muted">Ready. Connect to your backend to start.</div></div></article>
+    </section>
+    <footer>Test utility only · Public market data · Not connected to trading or order execution</footer>
+  </main>
+</body>
+</html>
