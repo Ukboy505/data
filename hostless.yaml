@@ -1,0 +1,8 @@
+working_directory: /backend
+build_context_directory: /backend
+
+build:
+  system: auto
+  command: "npm install"
+
+start_command: "npm start"
